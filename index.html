@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sanjeev Kumar - Software Engineer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ────────────────────── PRINT SETTINGS: TOP/BOTTOM MARGIN ONLY ────────────────────── */
+@page { 
+    margin: 0.8cm 0.8cm; /* Top & Bottom only */
+    size: A4; 
+}
+
+@media print {
+    .no-print, footer, .download-btn { display:none !important; }
+    html, body { margin:0 !important; padding:0 !important; height:100%; }
+    body { 
+        -webkit-print-color-adjust: exact; 
+        print-color-adjust: exact; 
+        color-adjust: exact;
+    }
+
+    /* Prevent page breaks inside elements */
+    .job, .key-points li, .education-item, .skill-tag, .strength, .edu-left .degree, .edu-right .edu-item { 
+        page-break-inside: avoid; 
+    }
+
+    /* Tight contact line */
+    .contact-info { 
+        display:flex; justify-content:center; flex-wrap:nowrap; gap:16px; 
+        font-size:0.82rem; white-space:nowrap; overflow:hidden;
+    }
+    .contact-item { display:flex; align-items:center; gap:5px; flex-shrink:0; }
+
+    .summary br { display:none; }
+    .summary p { margin-bottom:0.25em !important; line-height:1.32 !important; }
+
+    main { padding:20px 28px 18px !important; }
+    section { margin-bottom:14px !important; }
+    #experience { margin-bottom:10px !important; }
+    .job { margin-bottom:12px !important; }
+    .job-description { margin-bottom:4px !important; }
+    .key-points li { margin-bottom:3px !important; line-height:1.3 !important; }
+
+    /* EDUCATION GRID IN PRINT */
+    .education-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1.6fr !important;
+        gap: 16px !important;
+        margin-top: 6px !important;
+        font-size: .84rem !important;
+    }
+    .edu-left .degree,
+    .edu-right .edu-item { margin-bottom: 12px !important; }
+    .edu-right .institution { font-size: .86rem !important; }
+    .edu-right .edu-duration { font-size: .76rem !important; }
+
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Roboto',sans-serif; color:#2c3e50; font-size:11.5pt; line-height:1.32; }
+    .container { max-width:960px; margin:0 auto; background:#fff; border-radius:0; box-shadow:none; overflow:hidden; }
+    
+    header { 
+        background:linear-gradient(135deg,#1a73e8 0%,#0d47a1 100%); 
+        color:#fff; 
+        padding:35px 22px 30px; 
+        text-align:center; 
+        position:relative; 
+    }
+    header::after { 
+        content:''; 
+        position:absolute; 
+        bottom:-18px; 
+        left:0; 
+        width:100%; 
+        height:36px; 
+        background:#fff; 
+        transform:skewY(-2deg); 
+        z-index:1; 
+    }
+    h1 { font-size:2.3rem; font-weight:700; margin-bottom:5px; text-shadow:0 2px 4px rgba(0,0,0,.3); }
+    .title { font-size:1.15rem; opacity:.95; margin-bottom:14px; }
+    h2 { 
+        font-size:1.38rem; 
+        color:#1a73e8; 
+        border-bottom:2.3px solid #1a73e8; 
+        padding-bottom:6px; 
+        margin-bottom:10px; 
+        position:relative; 
+    }
+    h2::after { 
+        content:''; 
+        position:absolute; 
+        bottom:-2.3px; 
+        left:0; 
+        width:48px; 
+        height:2.3px; 
+        background:#0d47a1; 
+    }
+    .summary { font-size:.94rem; line-height:1.34; text-align:justify; margin-bottom:10px; }
+    .job { margin-bottom:14px; padding-left:20px; position:relative; }
+    .job::before { 
+        content:''; 
+        position:absolute; 
+        left:0; 
+        top:7px; 
+        width:9px; 
+        height:9px; 
+        background:#1a73e8; 
+        border-radius:50%; 
+        box-shadow:0 0 0 3px rgba(26,115,232,.2); 
+    }
+    .job-title { font-weight:600; font-size:1.06rem; margin-bottom:2px; }
+    .company { font-weight:500; color:#1a73e8; font-size:.98rem; }
+    .duration { font-size:.8rem; color:#7f8c8d; font-style:italic; margin-bottom:3px; }
+    .job-description { font-size:.88rem; line-height:1.32; margin-bottom:5px; }
+    .key-points { list-style:none; padding-left:3px; font-size:.86rem; }
+    .key-points li { 
+        position:relative; 
+        padding-left:22px; 
+        margin-bottom:4px; 
+        line-height:1.3; 
+    }
+    .key-points li::before { 
+        content:'>'; 
+        position:absolute; 
+        left:0; 
+        color:#1a73e8; 
+        font-weight:bold; 
+        font-size:.95rem; 
+    }
+    .skills-grid { 
+        display:grid; 
+        grid-template-columns:repeat(auto-fill,minmax(92px,1fr)); 
+        gap:5px; 
+        margin-top:6px; 
+    }
+    .skill-tag { 
+        background:#e3f2fd; 
+        color:#1565c0; 
+        padding:3px 8px; 
+        border-radius:18px; 
+        font-size:.73rem; 
+        font-weight:500; 
+        text-align:center; 
+        border:1px solid #bbdefb; 
+    }
+    .strengths { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+    .strength { 
+        background:#f3e5f5; 
+        color:#7b1fa2; 
+        padding:3px 10px; 
+        border-radius:15px; 
+        font-size:.75rem; 
+        font-weight:500; 
+        border:1px solid #e1bee7; 
+    }
+
+    /* EDUCATION GRID */
+    .education-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.6fr;
+        gap: 18px;
+        margin-top: 8px;
+        font-size: .86rem;
+    }
+    .edu-left .degree {
+        font-weight: 600;
+        margin-bottom: 14px;
+        line-height: 1.35;
+    }
+    .edu-right .edu-item {
+        margin-bottom: 14px;
+    }
+    .edu-right .institution {
+        color: #1a73e8;
+        font-weight: 500;
+        font-size: .88rem;
+    }
+    .edu-right .edu-duration {
+        font-size: .78rem;
+        color: #7f8c8d;
+        font-style: italic;
+    }
+}
+
+/* ────────────────────── SCREEN STYLES ────────────────────── */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { 
+    font-family:'Roboto',sans-serif; 
+    background:#f8f9fa; 
+    color:#2c3e50; 
+    line-height:1.55; 
+    padding:12px; 
+    font-size:11.5pt; 
+}
+.container { 
+    max-width:960px; 
+    margin:0 auto; 
+    background:#fff; 
+    box-shadow:0 10px 30px rgba(0,0,0,.1); 
+    border-radius:12px; 
+    overflow:hidden; 
+}
+
+header { 
+    background:linear-gradient(135deg,#1a73e8 0%,#0d47a1 100%); 
+    color:#fff; 
+    padding:35px 22px 30px; 
+    text-align:center; 
+    position:relative; 
+}
+header::after { 
+    content:''; 
+    position:absolute; 
+    bottom:-18px; 
+    left:0; 
+    width:100%; 
+    height:36px; 
+    background:#fff; 
+    transform:skewY(-2deg); 
+    z-index:1; 
+}
+h1 { font-size:2.3rem; font-weight:700; margin-bottom:5px; text-shadow:0 2px 4px rgba(0,0,0,.3); }
+.title { font-size:1.15rem; opacity:.95; margin-bottom:14px; }
+.contact-info { 
+    display:flex; 
+    justify-content:center; 
+    flex-wrap:wrap; 
+    gap:14px; 
+    font-size:.84rem; 
+    position:relative; 
+    z-index:2; 
+}
+.contact-item { display:flex; align-items:center; gap:5px; }
+.contact-item i { font-size:.95rem; }
+.contact-item a { color:#fff; text-decoration:none; }
+.contact-item a:hover { opacity:.8; }
+
+main { padding:40px 30px 32px; }
+section { margin-bottom:28px; }
+h2 { 
+    font-size:1.38rem; 
+    color:#1a73e8; 
+    border-bottom:2.3px solid #1a73e8; 
+    padding-bottom:6px; 
+    margin-bottom:14px; 
+    position:relative; 
+}
+h2::after { 
+    content:''; 
+    position:absolute; 
+    bottom:-2.3px; 
+    left:0; 
+    width:48px; 
+    height:2.3px; 
+    background:#0d47a1; 
+}
+
+.summary { font-size:.94rem; line-height:1.6; text-align:justify; }
+.summary br { content:""; display:block; margin:0.2em 0; }
+
+.job { margin-bottom:20px; padding-left:20px; position:relative; }
+.job::before { 
+    content:''; 
+    position:absolute; 
+    left:0; 
+    top:7px; 
+    width:9px; 
+    height:9px; 
+    background:#1a73e8; 
+    border-radius:50%; 
+    box-shadow:0 0 0 3px rgba(26,115,232,.2); 
+}
+.job-title { font-weight:600; font-size:1.06rem; margin-bottom:2px; }
+.company { font-weight:500; color:#1a73e8; font-size:.98rem; }
+.duration { font-size:.8rem; color:#7f8c8d; font-style:italic; margin-bottom:5px; }
+.job-description { font-size:.88rem; line-height:1.5; margin-bottom:9px; }
+
+.key-points { list-style:none; padding-left:3px; font-size:.86rem; }
+.key-points li { 
+    position:relative; 
+    padding-left:22px; 
+    margin-bottom:7px; 
+    line-height:1.48; 
+}
+.key-points li::before { 
+    content:'>'; 
+    position:absolute; 
+    left:0; 
+    color:#1a73e8; 
+    font-weight:bold; 
+    font-size:.95rem; 
+}
+
+.skills-grid { 
+    display:grid; 
+    grid-template-columns:repeat(auto-fill,minmax(92px,1fr)); 
+    gap:7px; 
+    margin-top:9px; 
+}
+.skill-tag { 
+    background:#e3f2fd; 
+    color:#1565c0; 
+    padding:4px 9px; 
+    border-radius:18px; 
+    font-size:.74rem; 
+    font-weight:500; 
+    text-align:center; 
+    border:1px solid #bbdefb; 
+    white-space:nowrap; 
+    overflow:hidden; 
+    text-overflow:ellipsis; 
+}
+
+.strengths { display:flex; flex-wrap:wrap; gap:7px; margin-top:9px; }
+.strength { 
+    background:#f3e5f5; 
+    color:#7b1fa2; 
+    padding:4px 11px; 
+    border-radius:15px; 
+    font-size:.76rem; 
+    font-weight:500; 
+    border:1px solid #e1bee7; 
+}
+
+footer { 
+    background:#263238; 
+    color:#cfd8dc; 
+    text-align:center; 
+    padding:18px; 
+    font-size:.8rem; 
+}
+footer a { color:#64b5f6; text-decoration:none; }
+
+/* PDF DOWNLOAD BUTTON */
+.download-btn {
+    position:fixed; 
+    bottom:22px; 
+    right:22px;
+    background:#1a73e8; 
+    color:#fff; 
+    padding:11px 18px; 
+    border-radius:50px;
+    font-size:.9rem; 
+    font-weight:600; 
+    box-shadow:0 8px 20px rgba(26,115,232,.4);
+    cursor:pointer; 
+    display:flex; 
+    align-items:center; 
+    gap:7px; 
+    border:none;
+    transition:all .3s; 
+    z-index:1000;
+}
+.download-btn:hover { 
+    transform:translateY(-3px); 
+    box-shadow:0 12px 25px rgba(26,115,232,.5); 
+    background:#0d47a1; 
+}
+.download-btn i { font-size:1.05rem; }
+
+@media (max-width:768px){
+    .download-btn { 
+        right:auto; 
+        left:50%; 
+        transform:translateX(-50%); 
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <!-- HEADER -->
+    <header>
+        <h1>SANJEEV KUMAR</h1>
+        <p class="title">Software Engineer</p>
+        <div class="contact-info">
+            <div class="contact-item"><i class="fas fa-phone"></i><span>+91 7018397725</span></div>
+            <div class="contact-item"><i class="fas fa-envelope"></i><a href="mailto:sanjeev.sk47@gmail.com">sanjeev.sk47@gmail.com</a></div>
+            <div class="contact-item"><i class="fab fa-github"></i><a href="https://github.com/drshadow47" target="_blank">github.com/drshadow47</a></div>
+            <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Mohali, Punjab, India</span></div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- SUMMARY -->
+        <section id="summary"><h2>SUMMARY</h2>
+            <p class="summary">
+                Software Engineer with 5+ years in fintech and digital platforms. Worked at Spice Money, Biocipher, and Bidding Mart to build secure banking, payment, and marketplace systems using Java, Spring Boot, and microservices.<br><br>
+                Developed REST APIs and integrated UPI, BBPS, Razorpay, Paytm, NSDL, and AXIS CASA. Built Android (Java/Kotlin), iOS (Swift), and PWA apps focused on speed and ease of use.<br><br>
+                Skilled in Redis, MySQL, MongoDB, Nginx/Tomcat, CentOS, and RSA/AES security. Passionate about creating simple, safe, and fast solutions that help millions of users every day.
+            </p>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section id="experience"><h2>EXPERIENCE</h2>
+
+            <!-- SPICE MONEY -->
+            <div class="job">
+                <div class="job-title">Assistant Manager (Promoted from Senior Engineer)</div>
+                <div class="company">Spice Money</div>
+                <div class="duration">Jan 2024 – Present · 1 yr 11 mos | Noida & Mohali, India | On-site</div>
+                <div class="job-description">
+                    At Spice Money, I build secure and fast banking systems for digital payments. Promoted to Assistant Manager in Sep 2025 to lead security and team work.
+                </div>
+                <ul class="key-points">
+                    <li><strong>UPI & BBPS:</strong> Connected systems with Yes Bank and NPCI to handle over 1 million transactions daily with high reliability.</li>
+                    <li><strong>Core Banking:</strong> Improved NSDL and AXIS CASA modules with focus on safety, rules, and easy use.</li>
+                    <li><strong>Security:</strong> Added strong encryption (RSA/AES), secure logins, and followed RBI and PCI rules.</li>
+                    <li><strong>Performance:</strong> Upgraded Java from version 8 to 21 with no downtime and made APIs much faster using Redis and MySQL.</li>
+                    <li><strong>Leadership:</strong> Guided 4 junior developers and set clean coding standards in Spring Boot.</li>
+                    <li><strong>Tech Stack:</strong> Java 21, Spring Boot, MySQL, Redis, GitLab, iText, Microservices</li>
+                    <li>Delivering safe and simple banking tools for millions of small business owners.</li>
+                </ul>
+            </div>
+
+           <!-- BIOCIPHER -->
+<div class="job">
+    <div class="job-title">Java Developer</div>
+    <div class="company">Biocipher Technologies Pvt Ltd</div>
+    <div class="duration">Jun 2022 – Sep 2023 · 1 yr 4 mos | Gurugram, India | On-site</div>
+    <div class="job-description">Built data platforms and marketing tools with focus on speed, security, and scale.</div>
+    <ul class="key-points">
+        <li><strong>Data Lake:</strong> Created dashboards with real-time analytics using MongoDB, MySQL, Redis.</li>
+        <li><strong>Pixabits:</strong> Built SMS, Email, WhatsApp, Voice campaigns with payment integration.</li>
+        <li><strong>Swipeler:</strong> Developed secure NFC Android app with Spring Boot backend.</li>
+        <li><strong>Performance:</strong> Used Redis to reduce database load.</li>
+        <li><strong>Tech Stack:</strong> Java, Spring Boot, Angular, MongoDB, Redis, Android, Nginx, Git</li>
+    </ul>
+</div>
+
+<!-- BIDDING MART -->
+<!-- BIDDING MART -->
+<div class="job">
+    <div class="job-title">Java Developer</div>
+    <div class="company">Bidding Mart</div>
+    <div class="duration">Oct 2020 – Jun 2022 · 1 yr 9 mos | Mohali, India | On-site</div>
+    <div class="job-description">
+        Built a scalable digital marketplace platform using microservices, native mobile apps, and secure payment systems to connect vendors and customers seamlessly.
+    </div>
+    <ul class="key-points">
+        <li><strong>Microservices:</strong> Developed Spring Boot services with Eureka for discovery, OAuth2 & JWT for secure authentication, and Swagger for API documentation.</li>
+        <li><strong>Payments & APIs:</strong> Integrated Razorpay, Paytm, Google Maps for location services, and Firebase for real-time push notifications.</li>
+        <li><strong>Mobile & Web:</strong> Created Android (Java/Kotlin), iOS (Swift), and Progressive Web App (PWA) with Angular, Bootstrap, and responsive design.</li>
+        <li><strong>Infra & DB:</strong> Managed Nginx/Tomcat servers on CentOS, used MongoDB for backend, RoomDB/SQLite for mobile, and Session Storage for web.</li>
+    </ul>
+</div>
+
+            <!-- INTERNSHIP -->
+            <div class="job">
+                <div class="job-title">Java Backend - Android Intern</div>
+                <div class="company">OceanaTech Pvt Limited</div>
+                <div class="duration">6 Months | Internship</div>
+            </div>
+        </section>
+
+        <!-- EDUCATION - 2 COLUMN LAYOUT -->
+        <section id="education"><h2>EDUCATION</h2>
+            <div class="education-grid">
+                <div class="edu-left">
+                    <div class="degree">Master of Computer Application (MCA)</div>
+                    <div class="degree">BSc Computer Science (Honors)</div>
+                </div>
+                <div class="edu-right">
+                    <div class="edu-item">
+                        <div class="institution">Himachal Pradesh Technical University</div>
+                        <div class="edu-duration">2017 – 2020 | Dharamshala, Kangra, Himachal Pradesh, India</div>
+                    </div>
+                    <div class="edu-item">
+                        <div class="institution">Himachal Pradesh University</div>
+                        <div class="edu-duration">2014 – 2017 | Hamirpur, Himachal Pradesh, India</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills"><h2>SKILLS</h2>
+            <div class="skills-grid">
+                <div class="skill-tag">Java</div><div class="skill-tag">Kotlin</div><div class="skill-tag">Swift</div>
+                <div class="skill-tag">Spring Boot</div><div class="skill-tag">Angular</div><div class="skill-tag">Android SDK</div>
+                <div class="skill-tag">Firebase</div><div class="skill-tag">MongoDB</div><div class="skill-tag">Redis</div>
+                <div class="skill-tag">MySQL</div><div class="skill-tag">RESTful API</div><div class="skill-tag">Microservices</div>
+                <div class="skill-tag">OAuth2</div><div class="skill-tag">JWT</div><div class="skill-tag">RSA/AES</div>
+                <div class="skill-tag">UPI</div><div class="skill-tag">Razorpay</div><div class="skill-tag">Paytm</div>
+                <div class="skill-tag">Git</div><div class="skill-tag">Nginx</div><div class="skill-tag">Tomcat</div>
+                <div class="skill-tag">GCP</div><div class="skill-tag">AWS LEX</div>
+            </div>
+        </section>
+
+        <!-- STRENGTHS -->
+        <section id="strengths"><h2>STRENGTHS</h2>
+            <div class="strengths">
+                <div class="strength">Team Leadership</div><div class="strength">Time Management</div>
+                <div class="strength">Collaboration</div><div class="strength">Adaptability</div>
+                <div class="strength">Quick Learner</div><div class="strength">Technical Proficiency</div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="no-print">
+        <p>© 2025 Sanjeev Kumar | Software Engineer | Fintech Solutions</p>
+        <p><a href="mailto:sanjeev.sk47@gmail.com">sanjeev.sk47@gmail.com</a> | <a href="https://github.com/drshadow47" target="_blank">GitHub</a></p>
+    </footer>
+</div>
+
+<!-- PDF BUTTON -->
+<button class="download-btn no-print" onclick="window.print()">
+    <i class="fas fa-download"></i> Download PDF
+</button>
+
+</body>
+</html>
